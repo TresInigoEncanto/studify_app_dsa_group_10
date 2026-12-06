@@ -1,21 +1,27 @@
 import reflex as rx
 
-from studify.components import AppShell, BagView
+from studify.components import AppShell, BagView, ProfileView
 from studify.studify_states import AppState, TimerState
 
 
-def index() -> rx.Component:
-    return AppShell.render(
+def _workspace_content() -> rx.Component:
+    return rx.cond(
+        AppState.active_tab == "Bag",
+        BagView.render(),
         rx.cond(
-            AppState.active_tab == "Bag",
-            BagView.render(),
+            AppState.active_tab == "Profile",
+            ProfileView.render(),
             rx.vstack(
                 rx.heading(AppState.active_tab, size="7"),
                 rx.text("Workspace section ready for next feature pass."),
                 align_items="start",
             ),
-        )
+        ),
     )
+
+
+def index() -> rx.Component:
+    return AppShell.render(_workspace_content())
 
 
 app = rx.App(
